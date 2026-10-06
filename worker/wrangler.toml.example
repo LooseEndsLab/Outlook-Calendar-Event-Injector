@@ -1,0 +1,8 @@
+name = "stanford-calendar-injector"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# After loading the unpacked extension, set this to its Chrome extension origin.
+# ALLOWED_ORIGIN = "chrome-extension://YOUR_EXTENSION_ID"
+
+# Set with: npx wrangler secret put BACKEND_TOKEN

@@ -1,0 +1,8 @@
+{
+  "name": "stanford-calendar-injector-extension",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:structure": "node tests/validate-structure.mjs"
+  }
+}

@@ -1,0 +1,8 @@
+:root { color-scheme: light dark; font: 16px/1.45 system-ui, sans-serif; }
+main { max-width: 620px; margin: 48px auto; padding: 0 20px; }
+h1 { margin-bottom: 4px; }
+label { display: block; font-weight: 650; margin: 22px 0; }
+input:not([type="checkbox"]) { box-sizing: border-box; display: block; width: 100%; margin-top: 6px; padding: 9px; font: inherit; }
+.check { font-weight: 400; }
+button { padding: 9px 15px; font: inherit; cursor: pointer; }
+#status { margin-left: 12px; color: #16713b; }.error { color: #b42318 !important; }

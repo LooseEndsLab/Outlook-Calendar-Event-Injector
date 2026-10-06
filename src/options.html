@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stanford Calendar Injector Settings</title><link rel="stylesheet" href="options.css"></head>
+  <body>
+    <main>
+      <h1>Stanford Calendar Injector</h1>
+      <p>Events are extracted by your own backend. Your OpenAI key stays on the server, never in Chrome.</p>
+      <form id="settings">
+        <label>Extraction backend URL<input id="backendUrl" type="url" placeholder="https://your-worker.workers.dev/extract" required></label>
+        <label>Backend access token<input id="backendToken" type="password" autocomplete="off" placeholder="Worker BACKEND_TOKEN secret" required></label>
+        <label>Default reminder (minutes)<input id="defaultReminder" type="number" min="0" max="10080" step="1" value="30" required></label>
+        <label class="check"><input id="autoSave" type="checkbox"> Automatically save prefilled Outlook events</label>
+        <p>Timezone: <strong>America/Los_Angeles</strong></p>
+        <button>Save settings</button><span id="status" role="status"></span>
+      </form>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

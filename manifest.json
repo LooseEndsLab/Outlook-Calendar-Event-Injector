@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Stanford Calendar Injector",
+  "version": "1.0.0",
+  "description": "Extract an event from the current page and add it to Stanford Outlook Calendar.",
+  "permissions": ["activeTab", "tabs", "scripting", "storage", "notifications"],
+  "host_permissions": ["https://outlook.office.com/*", "https://outlook.office365.com/*", "https://*.office.com/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": { "service_worker": "src/background.js", "type": "module" },
+  "action": { "default_title": "Add page event to Stanford Calendar" },
+  "options_page": "src/options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://outlook.office.com/*", "https://outlook.office365.com/*"],
+      "js": ["src/outlook-compose.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https:;"
+  }
+}
