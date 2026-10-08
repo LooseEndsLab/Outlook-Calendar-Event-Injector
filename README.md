@@ -33,7 +33,7 @@ Copy the deployed URL and append `/extract`, for example `https://stanford-calen
 
 ## 3. Use it
 
-Open a webpage, flyer, or event image in a normal browser tab and click the extension icon. The extension captures only the visible tab, submits its screenshot plus limited visible page text to your backend, then opens Outlook Web with the event details. With auto-save enabled, its dedicated Outlook content script clicks Save after it verifies the event title.
+Open a webpage, flyer, or event image in a normal browser tab and click the extension icon. The extension captures only the visible tab, submits its screenshot plus limited visible page text and the current local date/time to your backend, then opens Outlook Web with the event details. Yearless dates are resolved to the next occurrence, and door/check-in deadlines are not treated as the event end time. With auto-save enabled, its dedicated Outlook content script clicks Save after it verifies the event title.
 
 Sign in to Outlook Web first. Outlook may present an account-picker or security prompt; finish that prompt and click the extension again. If Outlook changes its compose UI, update selectors only in `src/outlook-compose.js`.
 

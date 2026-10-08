@@ -24,5 +24,7 @@ const worker = await readFile(resolve(root, "worker/src/index.js"), "utf8");
 if (/OPENAI_API_KEY\s*[:=]\s*["']/.test(background)) failures.push("an API key appears to be embedded in the extension");
 if (!worker.includes("env.OPENAI_API_KEY")) failures.push("worker does not use an environment secret");
 if (!worker.includes("env.BACKEND_TOKEN")) failures.push("worker does not require a backend access token");
+if (!background.includes("currentTimeContext")) failures.push("extension does not provide current time context");
+if (!worker.includes("currentTime.localDate")) failures.push("worker does not resolve ambiguous dates using current time");
 if (failures.length) throw new Error(`Structure validation failed:\n- ${failures.join("\n- ")}`);
 console.log("Structure validation passed.");

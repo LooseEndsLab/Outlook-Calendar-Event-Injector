@@ -82,15 +82,35 @@ async function getSettings() {
 }
 
 async function extractEvent(settings, screenshot, pageContext) {
+  const currentTime = currentTimeContext(settings.timezone);
   const response = await fetch(settings.backendUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json", "Authorization": `Bearer ${settings.backendToken}` },
-    body: JSON.stringify({ screenshot, pageContext, timezone: settings.timezone, defaultReminder: settings.defaultReminder })
+    body: JSON.stringify({ screenshot, pageContext, timezone: settings.timezone, defaultReminder: settings.defaultReminder, currentTime })
   });
   if (!response.ok) throw new Error(`Extraction service returned ${response.status}.`);
   const body = await response.json();
   if (!body?.event) throw new Error("Extraction service returned no event.");
   return body.event;
+}
+
+function currentTimeContext(timezone) {
+  const now = new Date();
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+    timeZone: timezone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(now).filter(({ type }) => type !== "literal").map(({ type, value }) => [type, value]));
+  return {
+    instant: now.toISOString(),
+    localDate: `${parts.year}-${parts.month}-${parts.day}`,
+    localDateTime: `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}`
+  };
 }
 
 function validateEvent(event) {
