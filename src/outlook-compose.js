@@ -5,7 +5,7 @@ let attempted = false;
 
 async function attemptSave() {
   if (attempted) return;
-  const { pendingOutlookEvent: pending } = await chrome.storage.session.get(PENDING_KEY);
+  const { pendingOutlookEvent: pending } = await chrome.storage.session.get(PENDING_KEY).catch(() => ({}));
   if (!pending || !pending.autoSave || Date.now() - pending.createdAt > PENDING_MAX_AGE) return;
 
   const titleField = findTitleField();
