@@ -44,7 +44,6 @@ chrome.action.onClicked.addListener(async (tab) => {
     await remember(fingerprint);
     await notify("Event ready", settings.autoSave ? "Opening Outlook and saving the event…" : "Opening a prefilled Outlook event.");
   } catch (error) {
-    console.error("Stanford Calendar Injector:", error);
     await notify("Couldn’t add event", error.message || "Try again.");
   } finally {
     if (tab.id) {
