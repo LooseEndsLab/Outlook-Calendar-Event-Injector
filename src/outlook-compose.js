@@ -5,7 +5,7 @@ let attempted = false;
 
 async function attemptSave() {
   if (attempted) return;
-  const { pendingOutlookEvent: pending } = await chrome.storage.local.get(PENDING_KEY);
+  const { pendingOutlookEvent: pending } = await chrome.storage.session.get(PENDING_KEY);
   if (!pending || !pending.autoSave || Date.now() - pending.createdAt > PENDING_MAX_AGE) return;
 
   const titleField = findTitleField();
@@ -23,7 +23,7 @@ async function confirmSave(pending) {
   while (Date.now() < deadline) {
     await new Promise((resolve) => setTimeout(resolve, 400));
     if (!findTitleField() || !findSaveButton()) {
-      await chrome.storage.local.remove(PENDING_KEY);
+      await chrome.storage.session.remove(PENDING_KEY);
       chrome.runtime.sendMessage({ type: "outlook-save-success", title: pending.title });
       return;
     }

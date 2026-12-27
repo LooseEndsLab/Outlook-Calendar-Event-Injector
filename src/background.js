@@ -7,9 +7,15 @@ const DEFAULTS = {
 
 const MAX_IMAGE_BYTES = 5_500_000;
 
+// The pending event and duplicate fingerprints live in memory only (storage.session), never on disk.
+// The Outlook content script needs read access to it.
+chrome.storage.session.setAccessLevel({ accessLevel: "TRUSTED_AND_UNTRUSTED_CONTEXTS" });
+
 chrome.runtime.onInstalled.addListener(async () => {
   const existing = await chrome.storage.sync.get(DEFAULTS);
   await chrome.storage.sync.set(existing);
+  // Erase what earlier versions saved to disk.
+  await chrome.storage.local.remove(["recentEvents", "pendingOutlookEvent"]);
 });
 
 chrome.action.onClicked.addListener(async (tab) => {
@@ -131,17 +137,17 @@ async function fingerprintFor(event) {
 }
 
 async function recentlyAdded(fingerprint) {
-  const { recentEvents = {} } = await chrome.storage.local.get("recentEvents");
+  const { recentEvents = {} } = await chrome.storage.session.get("recentEvents");
   const now = Date.now();
   const retained = Object.fromEntries(Object.entries(recentEvents).filter(([, timestamp]) => now - timestamp < 24 * 60 * 60 * 1000));
-  await chrome.storage.local.set({ recentEvents: retained });
+  await chrome.storage.session.set({ recentEvents: retained });
   return Boolean(retained[fingerprint]);
 }
 
 async function remember(fingerprint) {
-  const { recentEvents = {} } = await chrome.storage.local.get("recentEvents");
+  const { recentEvents = {} } = await chrome.storage.session.get("recentEvents");
   recentEvents[fingerprint] = Date.now();
-  await chrome.storage.local.set({ recentEvents });
+  await chrome.storage.session.set({ recentEvents });
 }
 
 async function openOutlookCompose(event, fingerprint, autoSave) {
@@ -155,7 +161,7 @@ async function openOutlookCompose(event, fingerprint, autoSave) {
     sci: fingerprint
   });
   const pending = { fingerprint, title: event.title, createdAt: Date.now(), autoSave, reminderMinutes: event.reminderMinutes };
-  await chrome.storage.local.set({ pendingOutlookEvent: pending });
+  await chrome.storage.session.set({ pendingOutlookEvent: pending });
   await chrome.tabs.create({ url: `https://outlook.office.com/calendar/0/deeplink/compose?${params}` });
 }
 
