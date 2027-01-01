@@ -166,5 +166,12 @@ async function openOutlookCompose(event, fingerprint, autoSave) {
 }
 
 async function notify(title, message) {
-  await chrome.notifications.create({ type: "basic", iconUrl: "icon.svg", title, message, priority: 1 });
+  // Chrome notifications can't render SVG icons, and a relative path would resolve against src/.
+  const iconUrl = chrome.runtime.getURL("icons/icon-128.png");
+  try {
+    await chrome.notifications.create({ type: "basic", iconUrl, title, message, priority: 1 });
+  } catch (error) {
+    // A failed notification must not make a successful event look like a failure.
+    console.error("Could not show notification:", error);
+  }
 }
